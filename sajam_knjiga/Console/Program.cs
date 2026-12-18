@@ -19,15 +19,21 @@ class Program
         AutorKnjigaDAO autorKnjiga = new AutorKnjigaDAO();
         IzdavacDAO izdavac = new IzdavacDAO();
 
-        PosetilacService posetilacService = new PosetilacService(posetilac);
+        PosetilacService posetilacService = new PosetilacService(posetilac, kupovina, knjiga);
         KupovinaService kupovinaService = new KupovinaService(kupovina, posetilac, knjiga);
-        IzdavacService izdavacService = new IzdavacService(izdavac, autor);
+        IzdavacService izdavacService = new IzdavacService(izdavac, autor, knjiga);
 
-        AdresaService adresaService = new AdresaService(adresa, autor);
+        AdresaService adresaService = new AdresaService(adresa, autor, posetilac);
         AutorService autorService = new AutorService(autor, adresa, knjiga, autorKnjiga, izdavac);
-        KnjigaService knjigaService = new KnjigaService(knjiga, autorKnjiga, izdavac);
+        KnjigaService knjigaService = new KnjigaService(knjiga, autorKnjiga, izdavac, kupovina, posetilac);
 
         autorService.PoveziPodatke();
+
+        izdavacService.PoveziPodatke();
+
+        posetilacService.PoveziListuZelja(knjiga);
+
+        kupovinaService.PoveziPodatke();
 
         PosetilacConsoleView posetiociView =new PosetilacConsoleView(posetilac, kupovina, knjiga, posetilacService);
         KupovinaConsoleView kupovineView = new KupovinaConsoleView(kupovina, posetilac, knjiga, kupovinaService);
