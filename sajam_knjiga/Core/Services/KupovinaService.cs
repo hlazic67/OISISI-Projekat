@@ -77,10 +77,7 @@ using Core.Models;
 
             public bool UkloniKupovinu(string brojClanskeKarte, string isbn, DateOnly datumKupovine)
             {
-            Kupovina? kupovina = _kupovinaDAO.GetAllKupovine().Find(k =>
-     k.PosetilacBrojClanskeKarte == brojClanskeKarte &&
-     k.KnjigaISBN == isbn &&
-     k.DatumKupovine == datumKupovine);
+            Kupovina? kupovina = _kupovinaDAO.GetAllKupovine().Find(k =>k.PosetilacBrojClanskeKarte == brojClanskeKarte && k.KnjigaISBN == isbn && k.DatumKupovine == datumKupovine);
 
             if (kupovina == null)
                 return false;

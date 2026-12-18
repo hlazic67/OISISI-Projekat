@@ -57,10 +57,7 @@ namespace Core.Services
             if (posetilac == null)
                 return false;
 
-            // 1. Uklanjanje svih kupovina posjetioca
-            List<Kupovina> kupovine = _kupovinaDAO.GetAllKupovine()
-                .Where(k => k.PosetilacBrojClanskeKarte == brojClanskeK)
-                .ToList();
+            List<Kupovina> kupovine = _kupovinaDAO.GetAllKupovine().Where(k => k.PosetilacBrojClanskeKarte == brojClanskeK).ToList();
 
             foreach (Kupovina kupovina in kupovine)
             {
@@ -73,14 +70,12 @@ namespace Core.Services
             posetilac.SpisakKupljenihKnjiga.Clear();
 
 
-            // 2. Uklanjanje posjetioca iz svih knjiga
             foreach (Knjiga knjiga in _knjigaDAO.GetAllKnjige())
             {
                 knjiga.PosetiociKojiSuKupili.Remove(posetilac);
                 knjiga.PosetiociNaListiZelja.Remove(posetilac);
             }
 
-            // 3. Uklanjanje posjetioca iz sistema
             return _dao.UkloniPosetioca(brojClanskeK) != null;
         }
 
