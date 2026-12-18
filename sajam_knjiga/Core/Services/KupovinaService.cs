@@ -33,9 +33,27 @@ using Core.Models;
                   return "Kupovina vec postoji.";
 
 
-                _kupovinaDAO.DodajKupovinu(kupovina);
+            Posetilac? posetilac = _posetilacDAO.GetAllPosetioci().Find(p => p.BrojClanskeKarte == kupovina.PosetilacBrojClanskeKarte);
 
-                return null;
+            Knjiga? knjiga = _knjigaDAO.GetKnjigaByIsbn(kupovina.KnjigaISBN);
+
+            if (posetilac == null || knjiga == null)
+                return "Posetilac ili knjiga ne postoje.";
+
+            kupovina.Posetilac = posetilac;
+            kupovina.Knjiga = knjiga;
+
+            _kupovinaDAO.DodajKupovinu(kupovina);
+
+            posetilac.SpisakKupljenihKnjiga.Add(kupovina);
+
+            if (!knjiga.PosetiociKojiSuKupili.Any(p =>
+                p.BrojClanskeKarte == posetilac.BrojClanskeKarte))
+            {
+                knjiga.PosetiociKojiSuKupili.Add(posetilac);
+            }
+
+            return null;
             }
 
             public string? IzmeniKupovinu(Kupovina kupovina)
@@ -59,8 +77,34 @@ using Core.Models;
 
             public bool UkloniKupovinu(string brojClanskeKarte, string isbn, DateOnly datumKupovine)
             {
-                return _kupovinaDAO.UkloniKupovinu(brojClanskeKarte, isbn, datumKupovine) != null;
+            Kupovina? kupovina = _kupovinaDAO.GetAllKupovine().Find(k =>
+     k.PosetilacBrojClanskeKarte == brojClanskeKarte &&
+     k.KnjigaISBN == isbn &&
+     k.DatumKupovine == datumKupovine);
+
+            if (kupovina == null)
+                return false;
+
+            Posetilac? posetilac = kupovina.Posetilac;
+            Knjiga? knjiga = kupovina.Knjiga;
+
+            if (_kupovinaDAO.UkloniKupovinu(brojClanskeKarte, isbn, datumKupovine) == null)
+                return false;
+
+            if (posetilac != null)
+                posetilac.SpisakKupljenihKnjiga.Remove(kupovina);
+
+            if (knjiga != null && posetilac != null)
+            {
+                bool imaJosKupovina = posetilac.SpisakKupljenihKnjiga
+                    .Exists(k => k.KnjigaISBN == isbn);
+
+                if (!imaJosKupovina)
+                    knjiga.PosetiociKojiSuKupili.Remove(posetilac);
             }
+
+            return true;
+        }
 
             private string? ProveriUnos(Kupovina kupovina)
             {
@@ -89,7 +133,38 @@ using Core.Models;
 
                 return null;
             }
+
+        public void PoveziPodatke()
+        {
+            foreach (Posetilac posetilac in _posetilacDAO.GetAllPosetioci())
+                posetilac.SpisakKupljenihKnjiga.Clear();
+
+            foreach (Knjiga knjiga in _knjigaDAO.GetAllKnjige())
+                knjiga.PosetiociKojiSuKupili.Clear();
+
+            foreach (Kupovina kupovina in _kupovinaDAO.GetAllKupovine())
+            {
+                Posetilac? posetilac = _posetilacDAO.GetAllPosetioci()
+                    .Find(p => p.BrojClanskeKarte == kupovina.PosetilacBrojClanskeKarte);
+
+                Knjiga? knjiga = _knjigaDAO.GetKnjigaByIsbn(kupovina.KnjigaISBN);
+
+                if (posetilac == null || knjiga == null)
+                    continue;
+
+                kupovina.Posetilac = posetilac;
+                kupovina.Knjiga = knjiga;
+
+                posetilac.SpisakKupljenihKnjiga.Add(kupovina);
+
+                if (!knjiga.PosetiociKojiSuKupili.Any(p =>
+                    p.BrojClanskeKarte == posetilac.BrojClanskeKarte))
+                {
+                    knjiga.PosetiociKojiSuKupili.Add(posetilac);
+                }
+            }
         }
+    }
     }
 
 
