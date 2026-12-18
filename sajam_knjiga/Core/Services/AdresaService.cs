@@ -12,10 +12,13 @@ namespace Core.Services
         public readonly AdresaDAO _adresaDAO;
         private readonly AutorDAO _autorDAO;
 
-        public AdresaService(AdresaDAO adresaDAO, AutorDAO autorDAO)
+        private readonly PosetilacDAO _posetilacDAO;
+
+        public AdresaService(AdresaDAO adresaDAO, AutorDAO autorDAO, PosetilacDAO posetilacDAO)
         {
             _adresaDAO = adresaDAO;
             _autorDAO = autorDAO;
+            _posetilacDAO = posetilacDAO;
         }
 
         public List<Adresa> GetAllAdrese()
@@ -49,6 +52,12 @@ namespace Core.Services
             if(_autorDAO.GetAllAutori().Exists(a => a.AdresaId == id))
             {
                 poruka = "Adresu koristi autor i adresa ne moze da se obrise;";
+                return false;
+            }
+
+            if (_posetilacDAO.GetAllPosetioci().Exists(p => p.AdresaId == id))
+            {
+                poruka = "Adresu koristi posetilac i ne moze se obrisati.";
                 return false;
             }
 
