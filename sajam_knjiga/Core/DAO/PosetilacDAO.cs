@@ -89,6 +89,11 @@ namespace Core.DAO
             return true;
         }
 
+        public void SacuvajPromene()
+        {
+            _storage.Save(posetioci);
+        }
+
         private Posetilac? GetPosetilacByBrojClanskeKarte(string brojClanskeKarte)
         {
             return posetioci.Find(p => p.BrojClanskeKarte == brojClanskeKarte);

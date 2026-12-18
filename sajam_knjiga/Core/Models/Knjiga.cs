@@ -18,9 +18,14 @@ namespace Core.Models
         public Izdavac Izdavac { get; set; }
         public int IzdavacSifra { get; set; }
 
+        public List<Posetilac> PosetiociKojiSuKupili { get; set; }
+        public List<Posetilac> PosetiociNaListiZelja { get; set; }
+
         public Knjiga()
         {
             Autori = new List<Autor>();
+            PosetiociKojiSuKupili = new List<Posetilac>();
+            PosetiociNaListiZelja = new List<Posetilac>();
         }
 
         public Knjiga(string isbn, string naziv, string zanr, int godinaIzdanja, double cena, int brojStrana, int izdavacSifra)
@@ -33,6 +38,9 @@ namespace Core.Models
             BrojStrana = brojStrana;
             IzdavacSifra = izdavacSifra;
             Autori = new List<Autor>();
+
+            PosetiociKojiSuKupili = new List<Posetilac>();
+            PosetiociNaListiZelja = new List<Posetilac>();
         }
 
         public string[] ToCSV()

@@ -71,9 +71,10 @@ namespace Core.Services
         public bool IzmeniAutora(Autor autor, Adresa novaAdresa)
         {
             Autor? postojeciAutor = _autorDAO.GetAutorById(autor.Id);
+
             if (postojeciAutor == null) { return false; }
 
-            Adresa? postojecaAdresa = _adresaDAO.GetAdresaById(postojeciAutor.Id);
+            Adresa? postojecaAdresa = _adresaDAO.GetAdresaById(postojeciAutor.AdresaId);
             Adresa adresa;
 
             if (postojecaAdresa == null)
@@ -94,32 +95,44 @@ namespace Core.Services
             return true;
         }
 
+
         public bool ObrisiAutora(int id, out string poruka)
         {
             Autor? autor = _autorDAO.GetAutorById(id);
-            if(autor == null)
+
+            if (autor == null)
             {
                 poruka = "Autor nije pronadjen.";
                 return false;
             }
 
-            if(_izdavacDAO.GetAllIzdavaci().Exists(i => i.SefID == id))
+            if (_izdavacDAO.GetAllIzdavaci().Exists(i => i.SefID == id))
             {
                 poruka = "Autor je sef izdavaca i ne moze da se obrise.";
                 return false;
             }
 
-            foreach(Knjiga knjiga in autor.Knjige)
+            // 1. Uklanjamo autora iz svih knjiga
+            foreach (Knjiga knjiga in autor.Knjige)
             {
                 knjiga.Autori.Remove(autor);
             }
 
+            // 2. Uklanjamo autora iz lista autora izdavaca
+            foreach (Izdavac izdavac in _izdavacDAO.GetAllIzdavaci())
+            {
+                izdavac.SpisakAutora.Remove(autor);
+            }
+
+            // 3. Uklanjamo veze autora i knjiga iz pomocne tabele
             _autorKnjigaDAO.UkloniVezeAutora(id);
+
+            // 4. Brisemo autora iz sistema
             _autorDAO.UkloniAutora(id);
 
             poruka = "Autor je uspesno obrisan.";
             return true;
-       
         }
+
     }
 }

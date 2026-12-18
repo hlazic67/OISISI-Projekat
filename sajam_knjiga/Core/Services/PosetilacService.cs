@@ -1,6 +1,8 @@
 ﻿using Core.DAO;
 using Core.Models;
 using System;
+using System.Linq;
+using System.Collections.Generic;
 
 
 namespace Core.Services
@@ -9,10 +11,16 @@ namespace Core.Services
         {
             private readonly PosetilacDAO _dao;
 
-            public PosetilacService(PosetilacDAO DAO)
+            private readonly KupovinaDAO _kupovinaDAO;
+            private readonly KnjigaDAO _knjigaDAO;
+
+
+        public PosetilacService(PosetilacDAO DAO, KupovinaDAO kupovinaDAO, KnjigaDAO knjigaDAO)
             {
               _dao = DAO;
-            }
+            _kupovinaDAO = kupovinaDAO;
+            _knjigaDAO = knjigaDAO;
+        }
 
             public string? DodajPosetioca(Posetilac posetilac)
             {
@@ -41,12 +49,42 @@ namespace Core.Services
 
             }
 
-            public bool UkloniPosetioca(string brojClanskeK)
+        public bool UkloniPosetioca(string brojClanskeK)
+        {
+            Posetilac? posetilac = _dao.GetAllPosetioci()
+                .Find(p => p.BrojClanskeKarte == brojClanskeK);
+
+            if (posetilac == null)
+                return false;
+
+            // 1. Uklanjanje svih kupovina posjetioca
+            List<Kupovina> kupovine = _kupovinaDAO.GetAllKupovine()
+                .Where(k => k.PosetilacBrojClanskeKarte == brojClanskeK)
+                .ToList();
+
+            foreach (Kupovina kupovina in kupovine)
             {
-                return _dao.UkloniPosetioca(brojClanskeK) != null;
+                _kupovinaDAO.UkloniKupovinu(
+                    kupovina.PosetilacBrojClanskeKarte,
+                    kupovina.KnjigaISBN,
+                    kupovina.DatumKupovine);
             }
 
-            private string? ProveriUnos(Posetilac posetilac)
+            posetilac.SpisakKupljenihKnjiga.Clear();
+
+
+            // 2. Uklanjanje posjetioca iz svih knjiga
+            foreach (Knjiga knjiga in _knjigaDAO.GetAllKnjige())
+            {
+                knjiga.PosetiociKojiSuKupili.Remove(posetilac);
+                knjiga.PosetiociNaListiZelja.Remove(posetilac);
+            }
+
+            // 3. Uklanjanje posjetioca iz sistema
+            return _dao.UkloniPosetioca(brojClanskeK) != null;
+        }
+
+        private string? ProveriUnos(Posetilac posetilac)
             {
                 if (string.IsNullOrWhiteSpace(posetilac.Ime))
                     return "Ime je obavezno.";
@@ -85,7 +123,49 @@ namespace Core.Services
             if (!uspesno)
                 return "Nije moguce dodati knjigu. Provjerite broj clanske karte i ISBN.";
 
+            Posetilac? posetilac = _dao.GetAllPosetioci().Find(p => p.BrojClanskeKarte == brojClanskeKarte);
+
+            Knjiga? knjiga = knjigaDAO.GetKnjigaByIsbn(isbn);
+
+            if (posetilac != null && knjiga != null &&
+                !knjiga.PosetiociNaListiZelja.Any(p =>
+                    p.BrojClanskeKarte == brojClanskeKarte))
+            {
+                knjiga.PosetiociNaListiZelja.Add(posetilac);
+            }
+
             return null;
+        }
+
+        public void PoveziListuZelja(KnjigaDAO knjigaDAO)
+        {
+            foreach (Knjiga knjiga in knjigaDAO.GetAllKnjige())
+                knjiga.PosetiociNaListiZelja.Clear();
+
+            foreach (Posetilac posetilac in _dao.GetAllPosetioci())
+            {
+                for (int i = 0; i < posetilac.ListaZelja.Count; i++)
+                {
+                    string isbn = posetilac.ListaZelja[i].ISBN;
+
+                    Knjiga? knjiga = knjigaDAO.GetKnjigaByIsbn(isbn);
+
+                    if (knjiga == null)
+                    {
+                        posetilac.ListaZelja.RemoveAt(i);
+                        i--;
+                        continue;
+                    }
+
+                    posetilac.ListaZelja[i] = knjiga;
+
+                    if (!knjiga.PosetiociNaListiZelja.Any(p =>
+                        p.BrojClanskeKarte == posetilac.BrojClanskeKarte))
+                    {
+                        knjiga.PosetiociNaListiZelja.Add(posetilac);
+                    }
+                }
+            }
         }
     }
     }
