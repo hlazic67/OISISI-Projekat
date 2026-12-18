@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Core.Models;
 using Core.Services;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -10,6 +11,7 @@ namespace Core.DAO
     {
         private List<Knjiga> _knjige;
         private Storage<Knjiga> _storage;
+        public Subject Subject { get; } = new Subject();
 
         public KnjigaDAO()
         {
@@ -23,7 +25,7 @@ namespace Core.DAO
 
             _knjige.Add(knjiga);
             _storage.Save(_knjige);
-
+            Subject.NotifyObservers();
             return knjiga;
         }
 
@@ -40,6 +42,7 @@ namespace Core.DAO
             staraKnjiga.BrojStrana = knjiga.BrojStrana;
             staraKnjiga.IzdavacSifra = knjiga.IzdavacSifra;
             _storage.Save(_knjige);
+            Subject.NotifyObservers();
 
             return knjiga;
         }
@@ -52,6 +55,7 @@ namespace Core.DAO
 
             _knjige.Remove(knjiga);
             _storage.Save(_knjige);
+            Subject.NotifyObservers();
             return knjiga;
         }
 

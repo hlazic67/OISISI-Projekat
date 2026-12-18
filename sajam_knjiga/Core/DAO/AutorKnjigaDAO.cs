@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Core.Models;
+using Core.Observer;
 using Core.Services;
 
 namespace Core.DAO
@@ -10,6 +11,7 @@ namespace Core.DAO
     {
         private List<AutorKnjiga> _veze;
         private Storage<AutorKnjiga> _storage;
+        public Subject Subject { get; } = new Subject();
 
         public AutorKnjigaDAO()
         {
@@ -24,6 +26,7 @@ namespace Core.DAO
             AutorKnjiga veza = new AutorKnjiga(autorId, isbn);
             _veze.Add(veza);
             _storage.Save(_veze);
+            Subject.NotifyObservers();
             return veza;
         }
 
@@ -33,6 +36,7 @@ namespace Core.DAO
             if (obrisan == 0) return false;
 
             _storage.Save(_veze);
+            Subject.NotifyObservers();
             return true;
         }
 
@@ -40,12 +44,14 @@ namespace Core.DAO
         {
             _veze.RemoveAll(v => v.AutorId == autorId);
             _storage.Save(_veze);
+            Subject.NotifyObservers();
         }
 
         public void UkloniVezeKnjige(string isbn)
         {
             _veze.RemoveAll(v => v.ISBN == isbn);
             _storage.Save(_veze);
+            Subject.NotifyObservers();
         }
 
         public List<AutorKnjiga> GetAllVeze()

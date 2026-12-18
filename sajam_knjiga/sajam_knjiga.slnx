@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Console/Console.csproj" Id="a19c0fbd-0545-41a3-805b-b59c1f736642" />
   <Project Path="Core/Core.csproj" />
+  <Project Path="SajamKnjigaGUI/SajamKnjigaGUI.csproj" Id="5e5e1099-6826-4e23-b172-8576a0d57c83" />
 </Solution>

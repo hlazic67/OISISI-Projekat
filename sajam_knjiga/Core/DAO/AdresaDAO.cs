@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Core.Models;
 using Core.Services;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -10,6 +11,7 @@ namespace Core.DAO
     {
         private List<Adresa> _adrese;
         private Storage<Adresa> _storage;
+        public Subject Subject { get; } = new Subject();
 
         public AdresaDAO()
         {
@@ -21,6 +23,7 @@ namespace Core.DAO
             adresa.Id = GenerisiId();
             _adrese.Add(adresa);
             _storage.Save(_adrese);
+            Subject.NotifyObservers();
             return adresa;
         }
 
@@ -35,6 +38,7 @@ namespace Core.DAO
             staraAdresa.Grad = adresa.Grad;
             staraAdresa.Drzava = adresa.Drzava;
             _storage.Save(_adrese);
+            Subject.NotifyObservers();
             return staraAdresa;
         }
 
@@ -46,6 +50,7 @@ namespace Core.DAO
 
             _adrese.Remove(adresa);
             _storage.Save(_adrese);
+            Subject.NotifyObservers();
             return adresa;
         }
 
