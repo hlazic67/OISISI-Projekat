@@ -1,0 +1,150 @@
+﻿<Window x:Class="SajamKnjigaGUI.View.KnjigaForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje knjige"
+        Width="480"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="ISBN *" Grid.Row="0" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox x:Name="ISBNTextBox" Grid.Row="0" Grid.Column="1"
+                 Margin="0,4" TextChanged="Polje_Changed"/>
+
+        <TextBlock Text="Naziv *" Grid.Row="1" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox x:Name="NazivTextBox" Grid.Row="1" Grid.Column="1"
+                 Margin="0,4" TextChanged="Polje_Changed"/>
+
+        <TextBlock Text="Žanr *" Grid.Row="2" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox x:Name="ZanrTextBox" Grid.Row="2" Grid.Column="1"
+                 Margin="0,4" TextChanged="Polje_Changed"/>
+
+        <TextBlock Text="Godina izdanja *" Grid.Row="3" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox x:Name="GodinaTextBox" Grid.Row="3" Grid.Column="1"
+                 Margin="0,4" TextChanged="Polje_Changed"/>
+
+        <TextBlock Text="Cena *" Grid.Row="4" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox x:Name="CenaTextBox" Grid.Row="4" Grid.Column="1"
+                 Margin="0,4" TextChanged="Polje_Changed"/>
+
+        <TextBlock Text="Broj strana *" Grid.Row="5" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox x:Name="BrojStranaTextBox" Grid.Row="5" Grid.Column="1"
+                 Margin="0,4" TextChanged="Polje_Changed"/>
+
+        <TextBlock Text="Izdavač *" Grid.Row="6" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,4"/>
+        <ComboBox x:Name="IzdavacComboBox"
+                  Grid.Row="6" Grid.Column="1"
+                  Margin="0,4"
+                  DisplayMemberPath="Naziv"
+                  SelectedValuePath="Sifra"
+                  SelectionChanged="Izdavac_Changed"/>
+
+
+        <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Margin="0,14,0,0">
+
+            <Button Content="Odustani"
+            Width="90"
+            Height="32"
+            Margin="0,0,8,0"
+            Click="Odustani_Click">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                        Background="Transparent"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border"
+                                Property="Background"
+                                Value="#FFBEE6FD"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border"
+                                Property="Background"
+                                Value="#FF98D1EF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Button x:Name="PotvrdiButton"
+            Content="Potvrdi"
+            Width="90"
+            Height="32"
+            IsEnabled="False"
+            Click="Potvrdi_Click">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                        Background="Transparent"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border"
+                                Property="Background"
+                                Value="#FFBEE6FD"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border"
+                                Property="Background"
+                                Value="#FF98D1EF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border"
+                                Property="Opacity"
+                                Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
