@@ -58,15 +58,11 @@
                           IsReadOnly="True"
                           SelectionMode="Single">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja}" Width="*"/>
-                        <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}" Width="*"/>
-                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*"/>
-                        <DataGridTextColumn Header="Godine iskustva" Binding="{Binding GodineIskustva}" Width="Auto"/>
-                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaTekst}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*" />
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy}" Width="*" />
+                        <DataGridTextColumn Header="E-mejl adresa" Binding="{Binding Email}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
@@ -80,13 +76,11 @@
                           IsReadOnly="True"
                           SelectionMode="Single">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="1.5*"/>
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="Auto"/>
-                        <DataGridTextColumn Header="Broj strana" Binding="{Binding BrojStrana}" Width="Auto"/>
-                        <DataGridTextColumn Header="Autori" Binding="{Binding AutoriTekst}" Width="1.5*"/>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*" />
+                        <DataGridTextColumn Header="Naziv knjige" Binding="{Binding Naziv}" Width="*" />
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N2}" Width="*" />
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*" />
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
