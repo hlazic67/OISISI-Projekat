@@ -3,6 +3,7 @@ using Core.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 
 namespace Core.Services
 {
@@ -42,6 +43,27 @@ namespace Core.Services
         {
             return _izdavacDAO.GetAllIzdavaci().Count > 0;
         }
+        
+        private Izdavac? GetIzdavac(int sifra)
+        {
+            return _izdavacDAO.GetAllIzdavaci().Find(i => i.Sifra == sifra);
+        }
+
+        private void OsveziAutoreIzdavaca(Izdavac? izdavac)
+        {
+            if (izdavac == null) return;
+
+            izdavac.SpisakAutora.Clear();
+
+            foreach (Knjiga knjiga in izdavac.SpisakKnjiga)
+            {
+                foreach (Autor autor in knjiga.Autori)
+                {
+                    if (!izdavac.SpisakAutora.Any(a => a.Id == autor.Id))
+                        izdavac.SpisakAutora.Add(autor);
+                }
+            }
+        }
 
         public bool DodajKnjigu(Knjiga knjiga, out string poruka)
         {
@@ -62,6 +84,10 @@ namespace Core.Services
                 return false;
             }
 
+            Izdavac? izdavac = GetIzdavac(knjiga.IzdavacSifra);
+            knjiga.Izdavac = izdavac;
+            izdavac?.SpisakKnjiga.Add(knjiga);
+
             poruka = "Knjiga je uspesno dodata.";
             return true;
         }
@@ -74,10 +100,37 @@ namespace Core.Services
                 return false;
             }
 
-            if(_knjigaDAO.IzmeniKnjigu(knjiga) == null)
+            Knjiga? postojecaKnjiga = _knjigaDAO.GetKnjigaByIsbn(knjiga.ISBN);
+
+            if (postojecaKnjiga == null)
             {
                 poruka = "Izmena nije uspesna.";
                 return false;
+            }
+
+            // Pamtimo starog izdavaca pre izmene, jer DAO menja IzdavacSifra
+            Izdavac? stariIzdavac = postojecaKnjiga.Izdavac;
+
+            if (_knjigaDAO.IzmeniKnjigu(knjiga) == null)
+            {
+                poruka = "Izmena nije uspesna.";
+                return false;
+            }
+
+            // Ako je izdavac promenjen, azuriramo veze knjiga - izdavac
+            Izdavac? noviIzdavac = GetIzdavac(postojecaKnjiga.IzdavacSifra);
+
+            if (stariIzdavac != noviIzdavac)
+            {
+                stariIzdavac?.SpisakKnjiga.Remove(postojecaKnjiga);
+
+                postojecaKnjiga.Izdavac = noviIzdavac;
+
+                if (noviIzdavac != null && !noviIzdavac.SpisakKnjiga.Contains(postojecaKnjiga))
+                    noviIzdavac.SpisakKnjiga.Add(postojecaKnjiga);
+
+                OsveziAutoreIzdavaca(stariIzdavac);
+                OsveziAutoreIzdavaca(noviIzdavac);
             }
 
             poruka = "Knjiga je uspesno izmenjena.";
@@ -108,6 +161,11 @@ namespace Core.Services
             }
 
             // 3. Uklanjamo kupovine koje se odnose na knjigu
+            foreach (Posetilac posetilac in _posetilacDAO.GetAllPosetioci())
+            {
+                posetilac.SpisakKupljenihKnjiga.RemoveAll(k => k.KnjigaISBN == isbn);
+            }
+
             List<Kupovina> kupovine = _kupovinaDAO.GetAllKupovine()
                 .Where(k => k.KnjigaISBN == isbn)
                 .ToList();
@@ -121,7 +179,9 @@ namespace Core.Services
             }
 
             // 4. Uklanjamo knjigu iz liste knjiga izdavaca
-            knjiga.Izdavac?.SpisakKnjiga.Remove(knjiga);
+            Izdavac? izdavac = knjiga.Izdavac ?? GetIzdavac(knjiga.IzdavacSifra);
+            izdavac?.SpisakKnjiga.Remove(knjiga);
+            OsveziAutoreIzdavaca(izdavac);
 
             // 5. Uklanjamo veze autora i knjige
             _autorKnjigaDAO.UkloniVezeKnjige(isbn);

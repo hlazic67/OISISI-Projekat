@@ -44,7 +44,7 @@ namespace Core.DAO
             _storage.Save(_knjige);
             Subject.NotifyObservers();
 
-            return knjiga;
+            return staraKnjiga;
         }
 
         public Knjiga? UkloniKnjigu(string isbn)
