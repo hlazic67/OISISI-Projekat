@@ -16,6 +16,7 @@ Projektni zadatak iz predmeta Osnovi informacionih sistema i softverskog inženj
 * **Servisi:** AdresaService, AutorService, KnjigaService(povezivanje autora sa adresom i knjigama posle učitavanja iz fajlova, provere i brisanje uz vođenje računa o referencijalnim zavisnostima)
 * **Konzolni prikaz:** AutorConsoleView(prikaz, dodavanje, izmena i brisanje autora), KnjigaConsoleView(prikaz, dodavanje, izmena i brisanje knjiga) i AdresaConsoleView(prikaz, dodavanje, izmena i brisanje adresa)
 * **Deljeni deo:** Program.cs
+* **GUI:** MainWindow, Toolbar, prikaz autora i knjiga, AutorForm(dodavanje i izmena autora)
 ```
 ## Struktura projekta
 
@@ -66,15 +67,24 @@ sajam_knjiga/
 │       ├── kupovine.csv
 │       └── izdavaci.csv
 │
-└── Console/
+├── Console/
+│   │
+│   ├── Program.cs
+│   │
+│   └── ConsoleUI/
+│       ├── PosetilacConsoleView.cs
+│       ├── KupovinaConsoleView.cs
+│       ├── IzdavaciConsoleView.cs
+│       ├── AutorConsoleView.cs
+│       ├── KnjigaConsoleView.cs
+│       ├── AdresaConsoleView.cs
+│       └── ConsoleViewUtils.cs
+│
+└── SajamKnjigaGUI/
     │
-    ├── Program.cs
+    ├── MainWindow.xaml
+    ├── MainWindow.xaml.cs
     │
-    └── ConsoleUI/
-        ├── PosetilacConsoleView.cs
-        ├── KupovinaConsoleView.cs
-        ├── IzdavaciConsoleView.cs
-        ├── AutorConsoleView.cs
-        ├── KnjigaConsoleView.cs
-        ├── AdresaConsoleView.cs
-        └── ConsoleViewUtils.cs
+    └── View/
+        ├── AutorForm.xaml
+        └── AutorForm.xaml.cs
