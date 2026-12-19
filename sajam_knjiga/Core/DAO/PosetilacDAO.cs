@@ -31,13 +31,16 @@ namespace Core.DAO
         }
 
 
-        public Posetilac DodajPosetioca(Posetilac posetilac)
+        public Posetilac? DodajPosetioca(Posetilac posetilac)
         {
-            posetilac.BrojClanskeKarte = KreirajBrojClanskeKarte();
+            if (posetioci.Any(p => p.BrojClanskeKarte == posetilac.BrojClanskeKarte))
+                return null;
+
             posetioci.Add(posetilac);
             _storage.Save(posetioci);
             return posetilac;
         }
+
 
 
         public Posetilac? IzmeniPosetioca(Posetilac posetilac)
