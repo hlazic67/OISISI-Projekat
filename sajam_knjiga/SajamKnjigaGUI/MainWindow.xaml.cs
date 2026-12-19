@@ -15,6 +15,7 @@ using Core.Observer;
 using Core.Services;
 using SajamKnjigaGUI.DTO;
 using System.Windows.Threading;
+using SajamKnjigaGUI.View;
 
 namespace SajamKnjigaGUI
 {
@@ -101,7 +102,7 @@ namespace SajamKnjigaGUI
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Podaci su automatski sačuvani prilikom svake izmene.", "Sačuvano");
+            MessageBox.Show("Podaci su sačuvani.", "Sačuvano");
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
@@ -116,22 +117,47 @@ namespace SajamKnjigaGUI
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: otvoriti dijalog za dodavanje (AutorForm / KnjigaForm)
+            if (MainTabControl.SelectedIndex == 0) // Autori
+            {
+                AutorForm form = new AutorForm(_autorService);
+                form.Owner = this;
+                if (form.ShowDialog() == true)
+                {
+                    Update();
+                }
+            }
         }
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: otvoriti dijalog za izmenu selektovanog entiteta
+            if (MainTabControl.SelectedIndex == 0) // Autori
+            {
+                if (SelectedAutor == null)
+                {
+                    MessageBox.Show("Izaberi autora za izmenu.", "Upozorenje");
+                    return;
+                }
+
+                Autor? autor = _autorService.GetAutorById(SelectedAutor.Id);
+                if (autor == null) return;
+
+                AutorForm form = new AutorForm(_autorService, autor);
+                form.Owner = this;
+                if (form.ShowDialog() == true)
+                {
+                    Update();
+                }
+            }
         }
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: brisanje (nije potrebno u ovom delu)
+          
         }
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: filtriranje tabele na osnovu SearchTextBox.Text
+            
         }
     }
 }
