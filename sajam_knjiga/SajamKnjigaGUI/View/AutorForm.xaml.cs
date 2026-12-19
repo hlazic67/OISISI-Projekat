@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Core.Models;
 using Core.Services;
+using System.Text.RegularExpressions;
 
 namespace SajamKnjigaGUI.View
 {
@@ -80,22 +81,35 @@ namespace SajamKnjigaGUI.View
         {
             if (PotvrdiButton == null) return;
 
-            bool osnovnaPolja =
-                !string.IsNullOrWhiteSpace(ImeTextBox.Text) &&
-                !string.IsNullOrWhiteSpace(PrezimeTextBox.Text) &&
-                DatumRodjenjaPicker.SelectedDate.HasValue &&
-                !string.IsNullOrWhiteSpace(TelefonTextBox.Text) &&
-                !string.IsNullOrWhiteSpace(EmailTextBox.Text) &&
-                !string.IsNullOrWhiteSpace(BrojLkTextBox.Text) &&
-                int.TryParse(GodineIskustvaTextBox.Text, out int god) && god >= 0;
+            bool imeValidno = !string.IsNullOrWhiteSpace(ImeTextBox.Text) &&
+                              Regex.IsMatch(ImeTextBox.Text.Trim(), @"^[\p{L}\s\-]+$");
 
-            bool adresaPolja =
+            bool prezimeValidno = !string.IsNullOrWhiteSpace(PrezimeTextBox.Text) &&
+                                  Regex.IsMatch(PrezimeTextBox.Text.Trim(), @"^[\p{L}\s\-]+$");
+
+            bool datumValidan = DatumRodjenjaPicker.SelectedDate.HasValue &&
+                                DatumRodjenjaPicker.SelectedDate.Value.Date <= DateTime.Today;
+
+            bool telefonValidan = !string.IsNullOrWhiteSpace(TelefonTextBox.Text) &&
+                                  Regex.IsMatch(TelefonTextBox.Text.Trim(), @"^[\d\+\-\s\/]{6,}$");
+
+            bool emailValidan = !string.IsNullOrWhiteSpace(EmailTextBox.Text) &&
+                                Regex.IsMatch(EmailTextBox.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+
+            bool brojLkValidan = !string.IsNullOrWhiteSpace(BrojLkTextBox.Text) &&
+                                 Regex.IsMatch(BrojLkTextBox.Text.Trim(), @"^\d+$");
+
+            bool godineValidne = int.TryParse(GodineIskustvaTextBox.Text.Trim(), out int god) && god >= 0;
+
+            bool adresaValidna =
                 !string.IsNullOrWhiteSpace(UlicaTextBox.Text) &&
                 !string.IsNullOrWhiteSpace(BrojTextBox.Text) &&
                 !string.IsNullOrWhiteSpace(GradTextBox.Text) &&
                 !string.IsNullOrWhiteSpace(DrzavaTextBox.Text);
 
-            PotvrdiButton.IsEnabled = osnovnaPolja && adresaPolja;
+            PotvrdiButton.IsEnabled = imeValidno && prezimeValidno && datumValidan &&
+                                      telefonValidan && emailValidan && brojLkValidan &&
+                                      godineValidne && adresaValidna;
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
