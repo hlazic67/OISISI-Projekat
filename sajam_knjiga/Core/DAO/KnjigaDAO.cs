@@ -68,5 +68,14 @@ namespace Core.DAO
         {
             return _knjige.Find(k => k.ISBN == isbn);
         }
+
+        public void PoveziIzdavace(List<Izdavac> izdavaci)
+        {
+            foreach (Knjiga knjiga in _knjige)
+            {
+                knjiga.Izdavac = izdavaci.Find(
+                    i => i.Sifra == knjiga.IzdavacSifra);
+            }
+        }
     }
 }

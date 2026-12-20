@@ -72,8 +72,6 @@ namespace Core.Services
             if (sef == null)
                return "Autor koji je sef izdavaca ne postoji.";
 
-           
-
             if (sef.GodineIskustva < 5)
                 return "Sef izdavaca mora imati najmanje 5 godina iskustva.";
 
@@ -92,8 +90,7 @@ namespace Core.Services
 
             foreach (Knjiga knjiga in _knjigaDAO.GetAllKnjige())
             {
-                Izdavac? izdavac = _izdavacDAO.GetAllIzdavaci()
-                    .Find(i => i.Sifra == knjiga.IzdavacSifra);
+                Izdavac? izdavac = _izdavacDAO.GetAllIzdavaci().Find(i => i.Sifra == knjiga.IzdavacSifra);
 
                 if (izdavac == null)
                     continue;

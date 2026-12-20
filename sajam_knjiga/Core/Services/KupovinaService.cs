@@ -75,12 +75,12 @@ using Core.Models;
                 return null;
             }
 
-            public bool UkloniKupovinu(string brojClanskeKarte, string isbn, DateOnly datumKupovine)
-            {
+        public bool UkloniKupovinu(string brojClanskeKarte, string isbn, DateOnly datumKupovine)
+        {
             Kupovina? kupovina = _kupovinaDAO.GetAllKupovine().Find(k =>
-     k.PosetilacBrojClanskeKarte == brojClanskeKarte &&
-     k.KnjigaISBN == isbn &&
-     k.DatumKupovine == datumKupovine);
+                k.PosetilacBrojClanskeKarte == brojClanskeKarte &&
+                k.KnjigaISBN == isbn &&
+                k.DatumKupovine == datumKupovine);
 
             if (kupovina == null)
                 return false;
@@ -88,25 +88,34 @@ using Core.Models;
             Posetilac? posetilac = kupovina.Posetilac;
             Knjiga? knjiga = kupovina.Knjiga;
 
+            if (posetilac == null || knjiga == null)
+                return false;
+
             if (_kupovinaDAO.UkloniKupovinu(brojClanskeKarte, isbn, datumKupovine) == null)
                 return false;
 
-            if (posetilac != null)
-                posetilac.SpisakKupljenihKnjiga.Remove(kupovina);
+            posetilac.SpisakKupljenihKnjiga.Remove(kupovina);
 
-            if (knjiga != null && posetilac != null)
+            bool imaJosKupovina = posetilac.SpisakKupljenihKnjiga.Exists(k => k.KnjigaISBN == isbn);
+
+            if (!imaJosKupovina)
             {
-                bool imaJosKupovina = posetilac.SpisakKupljenihKnjiga
-                    .Exists(k => k.KnjigaISBN == isbn);
+                knjiga.PosetiociKojiSuKupili.Remove(posetilac);
+                _posetilacDAO.DodajKnjiguNaListuZelja(brojClanskeKarte,isbn,_knjigaDAO);
 
-                if (!imaJosKupovina)
-                    knjiga.PosetiociKojiSuKupili.Remove(posetilac);
+                if (!knjiga.PosetiociNaListiZelja.Any(p =>
+                    p.BrojClanskeKarte == brojClanskeKarte))
+                {
+                    knjiga.PosetiociNaListiZelja.Add(posetilac);
+                }
             }
+
+            _posetilacDAO.SacuvajPromene();
 
             return true;
         }
 
-            private string? ProveriUnos(Kupovina kupovina)
+        private string? ProveriUnos(Kupovina kupovina)
             {
                 if (string.IsNullOrWhiteSpace(kupovina.PosetilacBrojClanskeKarte))
                     return "Broj clanske karte je obavezan.";

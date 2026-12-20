@@ -22,16 +22,25 @@ namespace Core.Services
             _knjigaDAO = knjigaDAO;
         }
 
-            public string? DodajPosetioca(Posetilac posetilac)
-            {
-                string? greska = ProveriUnos(posetilac);
+        public string? DodajPosetioca(Posetilac posetilac)
+        {
+            string? greska = ProveriUnos(posetilac);
 
-                if (greska != null) return greska;
-                 _dao.DodajPosetioca(posetilac);
-                  return null;
+            if (greska != null)
+                return greska;
+
+            if (_dao.GetAllPosetioci().Any(p =>
+                p.BrojClanskeKarte == posetilac.BrojClanskeKarte))
+            {
+                return "Posetilac sa tim brojem članske karte već postoji.";
             }
 
-            public string? IzmeniPosetioca(string brojClanske, Posetilac posetilac)
+            _dao.DodajPosetioca(posetilac);
+
+            return null;
+        }
+
+        public string? IzmeniPosetioca(string brojClanske, Posetilac posetilac)
             {
                string? greska = ProveriUnos(posetilac);
 
@@ -57,10 +66,7 @@ namespace Core.Services
             if (posetilac == null)
                 return false;
 
-            // 1. Uklanjanje svih kupovina posjetioca
-            List<Kupovina> kupovine = _kupovinaDAO.GetAllKupovine()
-                .Where(k => k.PosetilacBrojClanskeKarte == brojClanskeK)
-                .ToList();
+            List<Kupovina> kupovine = _kupovinaDAO.GetAllKupovine().Where(k => k.PosetilacBrojClanskeKarte == brojClanskeK).ToList();
 
             foreach (Kupovina kupovina in kupovine)
             {
@@ -73,14 +79,12 @@ namespace Core.Services
             posetilac.SpisakKupljenihKnjiga.Clear();
 
 
-            // 2. Uklanjanje posjetioca iz svih knjiga
             foreach (Knjiga knjiga in _knjigaDAO.GetAllKnjige())
             {
                 knjiga.PosetiociKojiSuKupili.Remove(posetilac);
                 knjiga.PosetiociNaListiZelja.Remove(posetilac);
             }
 
-            // 3. Uklanjanje posjetioca iz sistema
             return _dao.UkloniPosetioca(brojClanskeK) != null;
         }
 
