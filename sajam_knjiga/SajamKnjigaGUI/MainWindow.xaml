@@ -39,24 +39,24 @@
                             <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets"/>
                         </MenuItem.Icon>
                     </MenuItem>
-
-                    <MenuItem Header="_Knjige"
-                      Click="OpenKnjige_Click"
-                      InputGestureText="Ctrl+2">
-                        <MenuItem.Icon>
-                            <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-
+                    
                     <MenuItem Header="_Autori"
                       Click="OpenAutori_Click"
-                      InputGestureText="Ctrl+3">
+                      InputGestureText="Ctrl+2">
                         <MenuItem.Icon>
                             <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets"/>
                         </MenuItem.Icon>
                     </MenuItem>
 
-                    <MenuItem Header="I_zdavači"
+                    <MenuItem Header="_Knjige"
+                      Click="OpenKnjige_Click"
+                      InputGestureText="Ctrl+3">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem Header="_Izdavači"
                       Click="OpenIzdavaci_Click">
                         <MenuItem.Icon>
                             <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets"/>

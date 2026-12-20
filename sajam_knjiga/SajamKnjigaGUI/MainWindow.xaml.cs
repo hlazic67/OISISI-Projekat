@@ -285,6 +285,60 @@ namespace SajamKnjigaGUI
                 {
                     MessageBox.Show("Brisanje posetioca nije uspelo.");
                 }
+            } else if (MainTabControl.SelectedIndex == 1)
+            {
+                if(SelectedAutor == null)
+                {
+                    MessageBox.Show("Izaberi autora kojeg želiš da obrišeš.");
+                    return;
+                }
+
+                PotvrdaBrisanja potvrda = new PotvrdaBrisanja(
+                                     "Brisanje autora",
+                                     "Da li ste sigurni da želite da obrišete autora?");
+                potvrda.Owner = this;
+
+                if (potvrda.ShowDialog() != true)
+                    return;
+
+                bool uspesno = _autorService.ObrisiAutora(SelectedAutor.Id, out string poruka);
+
+                if (uspesno)
+                {
+                    SelectedAutor = null;
+                    Update();
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje autora nije uspelo.");
+                }
+            } else if(MainTabControl.SelectedIndex == 2)
+            {
+                if (SelectedKnjiga == null)
+                {
+                    MessageBox.Show("Izaberi knjigu koju želiš da obrišeš.");
+                    return;
+                }
+
+                PotvrdaBrisanja potvrda = new PotvrdaBrisanja(
+                                 "Brisanje knjige",
+                                 "Da li ste sigurni da želite da obrišete knjigu?");
+                potvrda.Owner = this;
+
+                if (potvrda.ShowDialog() != true)
+                    return;
+
+                bool uspesno = _knjigaService.ObrisiKnjigu(SelectedKnjiga.ISBN, out string poruka);
+
+                if (uspesno)
+                {
+                    SelectedKnjiga = null;
+                    Update();
+                }
+                else
+                {
+                    MessageBox.Show("Brisanje knjige nije uspelo.");
+                }
             }
         }
 
@@ -323,12 +377,12 @@ namespace SajamKnjigaGUI
                         break;
 
                     case Key.D2:
-                        OpenKnjige_Click(this, new RoutedEventArgs());
+                        OpenAutori_Click(this, new RoutedEventArgs());
                         e.Handled = true;
                         break;
 
                     case Key.D3:
-                        OpenAutori_Click(this, new RoutedEventArgs());
+                        OpenKnjige_Click(this, new RoutedEventArgs());
                         e.Handled = true;
                         break;
                 }
