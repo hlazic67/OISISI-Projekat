@@ -6,8 +6,10 @@
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
-
-    <Grid Margin="12">
+    
+    <TabControl Margin="10">
+        <TabItem Header="Informacije">
+            <Grid Margin="12">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
@@ -147,4 +149,37 @@
         </StackPanel>
 
     </Grid>
+        </TabItem>
+
+        <TabItem x:Name="AutoriTab" Header="Autori" Visibility="Collapsed">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Top"
+                            Orientation="Horizontal"
+                            Margin="0,0,0,10">
+                    <Button Content="Dodaj autora"
+                            Width="100"
+                            Padding="5,3"
+                            Margin="0,0,10,0"
+                            Click="DodajAutora_Click"/>
+
+                    <Button Content="Ukloni autora"
+                            Width="100"
+                            Padding="5,3"
+                            Click="UkloniAutora_Click"/>
+                </StackPanel>
+
+                <DataGrid x:Name="AutoriDataGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          Height="220">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+    </TabControl>
 </Window>

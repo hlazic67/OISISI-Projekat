@@ -15,7 +15,8 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0"
+        <TextBlock x:Name="PorukaTextBlock"
+                   Grid.Row="0"
                    Text="Da li ste sigurni da želite da obrišete posetioca?"
                    FontSize="13"
                    TextAlignment="Center"
