@@ -23,6 +23,7 @@ namespace SajamKnjigaGUI.View
 
             Title = "Dodavanje knjige";
             IzdavacComboBox.ItemsSource = izdavaci;
+            AutoriTab.Visibility = Visibility.Collapsed;
 
             ProveriValidnost();
         }
@@ -39,8 +40,10 @@ namespace SajamKnjigaGUI.View
 
             Title = "Izmena knjige";
             IzdavacComboBox.ItemsSource = izdavaci;
+            AutoriTab.Visibility = Visibility.Visible;
 
             PopuniPolja(knjiga);
+            AutoriDataGrid.ItemsSource = knjiga.Autori;
 
             ISBNTextBox.IsReadOnly = true;
 
@@ -135,6 +138,13 @@ namespace SajamKnjigaGUI.View
         {
             DialogResult = false;
             Close();
+        }
+        private void DodajAutora_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void UkloniAutora_Click(object sender, RoutedEventArgs e)
+        {
         }
     }
 }

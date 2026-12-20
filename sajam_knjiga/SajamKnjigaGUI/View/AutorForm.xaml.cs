@@ -82,7 +82,7 @@ namespace SajamKnjigaGUI.View
             if (PotvrdiButton == null) return;
 
             bool imeValidno = !string.IsNullOrWhiteSpace(ImeTextBox.Text) &&
-                              Regex.IsMatch(ImeTextBox.Text.Trim(), @"^[\p{L}\s\-]+$");
+                              Regex.IsMatch(ImeTextBox.Text.Trim(), @"^[\p{L}\s\-\.]+$");
 
             bool prezimeValidno = !string.IsNullOrWhiteSpace(PrezimeTextBox.Text) &&
                                   Regex.IsMatch(PrezimeTextBox.Text.Trim(), @"^[\p{L}\s\-]+$");
@@ -161,6 +161,14 @@ namespace SajamKnjigaGUI.View
         {
             DialogResult = false;
             Close();
+        }
+
+        private void DodajKnjigu_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void UkloniKnjigu_Click(object sender, RoutedEventArgs e)
+        {
         }
     }
 }

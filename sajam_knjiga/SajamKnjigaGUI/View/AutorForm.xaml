@@ -74,19 +74,37 @@
         </TabItem>
 
         <TabItem x:Name="KnjigeTab" Header="Knjige" Visibility="Collapsed">
-            <DataGrid x:Name="KnjigeDataGrid"
-                      AutoGenerateColumns="False"
-                      IsReadOnly="True"
-                      SelectionMode="Single"
-                      Margin="8"
-                      Height="220">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
-                    <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="1.5*"/>
-                    <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto"/>
-                    <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
-                </DataGrid.Columns>
-            </DataGrid>
+            <DockPanel Margin="10">
+                <!-- Dugmad iznad tabele -->
+                <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+                    <Button Content="Dodaj knjigu"
+                    Width="100"
+                    Padding="5,3"
+                    Margin="0,0,10,0"
+                    Click="DodajKnjigu_Click"/>
+
+                    <Button Content="Ukloni knjigu"
+                    Width="100"
+                    Padding="5,3"
+                    Click="UkloniKnjigu_Click"/>
+                </StackPanel>
+
+                <!-- Tabela sa knjigama autora -->
+                <DataGrid x:Name="KnjigeDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Height="220">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
         </TabItem>
     </TabControl>
 </Window>
